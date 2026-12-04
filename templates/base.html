@@ -60,9 +60,9 @@
       </nav>
 
       {% if user.is_authenticated %}
-        <a class="btn-getstarted" href="#">Sair ({{ user.username }})</a>
+        <a class="btn-getstarted" href="{% url 'contas:logout' %}">Sair ({{ user.username }})</a>
       {% else %}
-        <a class="btn-getstarted" href="#">Entrar</a>
+        <a class="btn-getstarted" href="{% url 'contas:login' %}">Entrar</a>
       {% endif %}
 
     </div>
