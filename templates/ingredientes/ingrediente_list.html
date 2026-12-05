@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Ingredientes</h2>
+  {% if perms.ingredientes.add_ingrediente %}
+    <a href="{% url 'ingredientes:add' %}" class="btn btn-danger">Novo Ingrediente</a>
+  {% endif %}
+</div>
+
+{% if ingredientes %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Alérgeno</th>
+          <th>Disponível</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ingrediente in ingredientes %}
+          <tr>
+            <td>{{ ingrediente.nome }}</td>
+            <td>
+              {% if ingrediente.alergeno %}
+                <span class="badge bg-warning text-dark">Sim</span>
+              {% else %}
+                <span class="badge bg-secondary">Não</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if ingrediente.disponivel %}
+                <span class="badge bg-success">Sim</span>
+              {% else %}
+                <span class="badge bg-danger">Não</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{% url 'ingredientes:detail' ingrediente.pk %}" class="btn btn-sm btn-outline-secondary">Ver</a>
+              {% if perms.ingredientes.change_ingrediente %}
+                <a href="{% url 'ingredientes:edit' ingrediente.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+              {% endif %}
+              {% if perms.ingredientes.delete_ingrediente %}
+                <a href="{% url 'ingredientes:delete' ingrediente.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">Nenhum ingrediente cadastrado.</p>
+{% endif %}
+{% endblock %}
