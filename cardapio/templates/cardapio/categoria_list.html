@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Categorias</h2>
+  <a class="btn btn-danger" href="{% url 'cardapio:categoria_add' %}">Adicionar categoria</a>
+</div>
+{% if categorias %}
+  <div class="list-group">
+    {% for categoria in categorias %}
+      <a class="list-group-item list-group-item-action" href="{% url 'cardapio:categoria_detail' categoria.pk %}">
+        <strong>{{ categoria.nome }}</strong>
+        <span class="d-block">{{ categoria.descricao|truncatewords:20 }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Nenhuma categoria cadastrada.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Produtos</h2>
+  <a class="btn btn-danger" href="{% url 'cardapio:produto_add' %}">Adicionar produto</a>
+</div>
+{% if produtos %}
+  <div class="list-group">
+    {% for produto in produtos %}
+      <a class="list-group-item list-group-item-action" href="{% url 'cardapio:produto_detail' produto.pk %}">
+        <strong>{{ produto.nome }}</strong> - {{ produto.preco }} ({{ produto.categoria.nome }})
+        <span class="d-block">{{ produto.descricao|truncatewords:20 }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Nenhum produto cadastrado.</p>
+{% endif %}
+{% endblock %}

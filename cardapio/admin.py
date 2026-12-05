@@ -1,3 +1,22 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Categoria, Produto
+
+
+@admin.register(Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ("nome", "descricao")
+    search_fields = ("nome",)
+
+
+@admin.register(Produto)
+class ProdutoAdmin(admin.ModelAdmin):
+    list_display = (
+        "nome",
+        "categoria",
+        "preco",
+        "quantidade_pecas",
+        "disponivel",
+    )
+    list_filter = ("disponivel", "categoria")
+    search_fields = ("nome", "descricao")

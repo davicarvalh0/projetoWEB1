@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Excluir produto</h2>
+<p>Confirma a exclusao do produto <strong>{{ produto.nome }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Confirmar exclusao</button>
+  <a class="btn btn-outline-secondary" href="{% url 'cardapio:produto_detail' produto.pk %}">Cancelar</a>
+</form>
+{% endblock %}
