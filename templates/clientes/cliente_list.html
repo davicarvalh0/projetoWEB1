@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Clientes</h2>
+  {% if perms.clientes.add_cliente %}
+    <a href="{% url 'clientes:add' %}" class="btn btn-danger">Novo Cliente</a>
+  {% endif %}
+</div>
+
+{% if clientes %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+          <th>Data de cadastro</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cliente in clientes %}
+          <tr>
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.telefone }}</td>
+            <td>{{ cliente.email }}</td>
+            <td>{{ cliente.data_cadastro|date:'d/m/Y H:i' }}</td>
+            <td class="text-end">
+              <a href="{% url 'clientes:detail' cliente.pk %}" class="btn btn-sm btn-outline-secondary">Ver</a>
+              {% if perms.clientes.change_cliente %}
+                <a href="{% url 'clientes:edit' cliente.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+              {% endif %}
+              {% if perms.clientes.delete_cliente %}
+                <a href="{% url 'clientes:delete' cliente.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">Nenhum cliente cadastrado.</p>
+{% endif %}
+{% endblock %}

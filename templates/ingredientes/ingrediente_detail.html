@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <h2 class="mb-4">{{ ingrediente.nome }}</h2>
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <p class="mb-2"><strong>Nome:</strong> {{ ingrediente.nome }}</p>
+        <p class="mb-2">
+          <strong>Alérgeno:</strong>
+          {% if ingrediente.alergeno %}Sim{% else %}Não{% endif %}
+        </p>
+        <p class="mb-0">
+          <strong>Disponível:</strong>
+          {% if ingrediente.disponivel %}Sim{% else %}Não{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a href="{% url 'ingredientes:index' %}" class="btn btn-outline-secondary">Voltar</a>
+      {% if perms.ingredientes.change_ingrediente %}
+        <a href="{% url 'ingredientes:edit' ingrediente.pk %}" class="btn btn-outline-primary">Editar</a>
+      {% endif %}
+      {% if perms.ingredientes.delete_ingrediente %}
+        <a href="{% url 'ingredientes:delete' ingrediente.pk %}" class="btn btn-outline-danger">Excluir</a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
