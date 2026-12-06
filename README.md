@@ -70,10 +70,10 @@ Relacionamentos:
    python manage.py migrate
    ```
 
-5. Crie um superusuário para acessar o admin:
+5. Carregue os dados de teste (grupo, usuários e cadastros de exemplo):
 
    ```bash
-   python manage.py createsuperuser
+   python manage.py loaddata dados_iniciais.json
    ```
 
 6. Rode o servidor:
@@ -84,43 +84,36 @@ Relacionamentos:
 
    O sistema fica em http://127.0.0.1:8000 e o admin em http://127.0.0.1:8000/admin.
 
-## Grupo Funcionários e usuários de teste
+## Dados de teste
 
-O banco de dados não vai para o repositório, então o grupo e os usuários de teste precisam ser criados pelo admin:
+O arquivo `dados_iniciais.json` (carregado no passo 5) já traz o grupo **Funcionários**, com todas as permissões (adicionar, editar, excluir e ver) de categoria, produto, ingrediente, cliente, pedido e item pedido.
 
-1. Entre em `/admin` com o superusuário.
-2. Em **Grupos → Adicionar**, crie o grupo `Funcionários` com todas as permissões (adicionar, editar, excluir e ver) de:
-   - cardapio | categoria
-   - cardapio | produto
-   - ingredientes | ingrediente
-   - clientes | cliente
-   - pedidos | pedido
-   - pedidos | item pedido
-3. Em **Usuários → Adicionar**, crie:
-   - `funcionario`, no grupo `Funcionários`
-   - `visitante`, sem nenhum grupo
+Ele traz também estes usuários:
 
-Nenhum dos dois deve ser marcado como membro da equipe ou superusuário.
+| Usuário | Senha | Perfil | Pode ver listas e detalhes | Pode cadastrar, editar e excluir |
+|---|---|---|---|---|
+| `admin` | `sushi123` | Superusuário (acessa o `/admin`) | Sim | Sim |
+| `funcionario` | `sushi123` | Grupo Funcionários | Sim | Sim |
+| `visitante` | `sushi123` | Sem grupo | Sim | Não (recebe 403) |
 
-Com isso:
+Quem não está logado é levado para a página de login.
 
-| Usuário | Pode ver as listas e os detalhes | Pode cadastrar, editar e excluir |
-|---|---|---|
-| `funcionario` | Sim | Sim |
-| `visitante` | Sim | Não (recebe 403) |
-| Sem login | Não (vai para a página de login) | Não |
+Além disso, o arquivo vem com cadastros de exemplo: 5 categorias, 10 ingredientes, 9 produtos, 4 clientes e 5 pedidos com itens.
+
+As senhas acima são só para teste local.
 
 ## Estrutura do projeto
 
 ```
-config/          configurações e URLs principais
-contas/          login e logout
-cardapio/        Categoria e Produto
-ingredientes/    Ingrediente
-clientes/        Cliente
-pedidos/         Pedido e ItemPedido
-templates/       base.html e templates das páginas
-static/          CSS, JS, imagens e bibliotecas do template
+config/              configurações e URLs principais
+contas/              login e logout
+cardapio/            Categoria e Produto
+ingredientes/        Ingrediente
+clientes/            Cliente
+pedidos/             Pedido e ItemPedido
+templates/           base.html e templates das páginas
+static/              CSS, JS, imagens e bibliotecas do template
+dados_iniciais.json  dados de teste (grupo, usuários e cadastros)
 ```
 
 ## Créditos
