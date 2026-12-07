@@ -1,0 +1,666 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Funcionários",
+    "permissions": [
+      [
+        "add_categoria",
+        "cardapio",
+        "categoria"
+      ],
+      [
+        "change_categoria",
+        "cardapio",
+        "categoria"
+      ],
+      [
+        "delete_categoria",
+        "cardapio",
+        "categoria"
+      ],
+      [
+        "view_categoria",
+        "cardapio",
+        "categoria"
+      ],
+      [
+        "add_produto",
+        "cardapio",
+        "produto"
+      ],
+      [
+        "change_produto",
+        "cardapio",
+        "produto"
+      ],
+      [
+        "delete_produto",
+        "cardapio",
+        "produto"
+      ],
+      [
+        "view_produto",
+        "cardapio",
+        "produto"
+      ],
+      [
+        "add_cliente",
+        "clientes",
+        "cliente"
+      ],
+      [
+        "change_cliente",
+        "clientes",
+        "cliente"
+      ],
+      [
+        "delete_cliente",
+        "clientes",
+        "cliente"
+      ],
+      [
+        "view_cliente",
+        "clientes",
+        "cliente"
+      ],
+      [
+        "add_ingrediente",
+        "ingredientes",
+        "ingrediente"
+      ],
+      [
+        "change_ingrediente",
+        "ingredientes",
+        "ingrediente"
+      ],
+      [
+        "delete_ingrediente",
+        "ingredientes",
+        "ingrediente"
+      ],
+      [
+        "view_ingrediente",
+        "ingredientes",
+        "ingrediente"
+      ],
+      [
+        "add_itempedido",
+        "pedidos",
+        "itempedido"
+      ],
+      [
+        "change_itempedido",
+        "pedidos",
+        "itempedido"
+      ],
+      [
+        "delete_itempedido",
+        "pedidos",
+        "itempedido"
+      ],
+      [
+        "view_itempedido",
+        "pedidos",
+        "itempedido"
+      ],
+      [
+        "add_pedido",
+        "pedidos",
+        "pedido"
+      ],
+      [
+        "change_pedido",
+        "pedidos",
+        "pedido"
+      ],
+      [
+        "delete_pedido",
+        "pedidos",
+        "pedido"
+      ],
+      [
+        "view_pedido",
+        "pedidos",
+        "pedido"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$GwQQJlstFHqftEw57oPdGO$09k0svVyiesBw+4JWaJZHqSotwJ/OC64de/gU+b5gPM=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-06T23:56:42.376Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$bpMXi4o7ko0wiZ9grIJtnr$fxhx82JG9N/noQyX6w5OLaQ4KWDixbUaugSsq1zTFcc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "funcionario",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T23:56:42.582Z",
+    "groups": [
+      [
+        "Funcionários"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$jq2qf6Jq03wewUKwOX2gva$EMnO67AwmhJATDw7gphsVvy1HcgfN1qvEH7Q0dhlHDU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "visitante",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T23:56:42.787Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 1,
+  "fields": {
+    "nome": "Arroz",
+    "alergeno": false,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 2,
+  "fields": {
+    "nome": "Alga nori",
+    "alergeno": false,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 3,
+  "fields": {
+    "nome": "Salmão",
+    "alergeno": true,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 4,
+  "fields": {
+    "nome": "Atum",
+    "alergeno": true,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 5,
+  "fields": {
+    "nome": "Cream cheese",
+    "alergeno": true,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 6,
+  "fields": {
+    "nome": "Cebolinha",
+    "alergeno": false,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 7,
+  "fields": {
+    "nome": "Gergelim",
+    "alergeno": true,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 8,
+  "fields": {
+    "nome": "Pepino",
+    "alergeno": false,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 9,
+  "fields": {
+    "nome": "Kani",
+    "alergeno": true,
+    "disponivel": true
+  }
+},
+{
+  "model": "ingredientes.ingrediente",
+  "pk": 10,
+  "fields": {
+    "nome": "Manga",
+    "alergeno": false,
+    "disponivel": false
+  }
+},
+{
+  "model": "cardapio.categoria",
+  "pk": 1,
+  "fields": {
+    "nome": "Uramakis",
+    "descricao": "Rolinhos com o arroz por fora."
+  }
+},
+{
+  "model": "cardapio.categoria",
+  "pk": 2,
+  "fields": {
+    "nome": "Hossomakis",
+    "descricao": "Rolinhos finos com a alga por fora."
+  }
+},
+{
+  "model": "cardapio.categoria",
+  "pk": 3,
+  "fields": {
+    "nome": "Temakis",
+    "descricao": "Cones de alga recheados."
+  }
+},
+{
+  "model": "cardapio.categoria",
+  "pk": 4,
+  "fields": {
+    "nome": "Sashimis",
+    "descricao": "Fatias de peixe cru, sem arroz."
+  }
+},
+{
+  "model": "cardapio.categoria",
+  "pk": 5,
+  "fields": {
+    "nome": "Hot rolls",
+    "descricao": "Rolinhos empanados e fritos."
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 1,
+  "fields": {
+    "nome": "Uramaki Salmão",
+    "descricao": "Salmão, cream cheese e cebolinha, com gergelim por fora.",
+    "preco": "28.90",
+    "quantidade_pecas": 8,
+    "disponivel": true,
+    "categoria": 1,
+    "ingredientes": [
+      2,
+      1,
+      6,
+      5,
+      7,
+      3
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 2,
+  "fields": {
+    "nome": "Uramaki Kani",
+    "descricao": "Kani, pepino e cream cheese.",
+    "preco": "24.90",
+    "quantidade_pecas": 8,
+    "disponivel": true,
+    "categoria": 1,
+    "ingredientes": [
+      2,
+      1,
+      5,
+      9,
+      8
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 3,
+  "fields": {
+    "nome": "Hossomaki Salmão",
+    "descricao": "Salmão envolto em arroz e alga.",
+    "preco": "19.90",
+    "quantidade_pecas": 8,
+    "disponivel": true,
+    "categoria": 2,
+    "ingredientes": [
+      2,
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 4,
+  "fields": {
+    "nome": "Hossomaki Pepino",
+    "descricao": "Opção vegetariana com pepino.",
+    "preco": "14.90",
+    "quantidade_pecas": 8,
+    "disponivel": true,
+    "categoria": 2,
+    "ingredientes": [
+      2,
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 5,
+  "fields": {
+    "nome": "Temaki Salmão",
+    "descricao": "Cone de alga com salmão, arroz e cebolinha.",
+    "preco": "32.00",
+    "quantidade_pecas": 1,
+    "disponivel": true,
+    "categoria": 3,
+    "ingredientes": [
+      2,
+      1,
+      6,
+      3
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 6,
+  "fields": {
+    "nome": "Temaki Manga",
+    "descricao": "Cone de alga com manga e cream cheese.",
+    "preco": "26.00",
+    "quantidade_pecas": 1,
+    "disponivel": false,
+    "categoria": 3,
+    "ingredientes": [
+      2,
+      1,
+      5,
+      10
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 7,
+  "fields": {
+    "nome": "Sashimi Salmão",
+    "descricao": "Fatias de salmão fresco.",
+    "preco": "34.90",
+    "quantidade_pecas": 10,
+    "disponivel": true,
+    "categoria": 4,
+    "ingredientes": [
+      3
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 8,
+  "fields": {
+    "nome": "Sashimi Atum",
+    "descricao": "Fatias de atum fresco.",
+    "preco": "39.90",
+    "quantidade_pecas": 10,
+    "disponivel": true,
+    "categoria": 4,
+    "ingredientes": [
+      4
+    ]
+  }
+},
+{
+  "model": "cardapio.produto",
+  "pk": 9,
+  "fields": {
+    "nome": "Hot Roll",
+    "descricao": "Salmão e cream cheese empanados.",
+    "preco": "27.90",
+    "quantidade_pecas": 10,
+    "disponivel": true,
+    "categoria": 5,
+    "ingredientes": [
+      2,
+      1,
+      5,
+      3
+    ]
+  }
+},
+{
+  "model": "clientes.cliente",
+  "pk": 1,
+  "fields": {
+    "nome": "Ana Souza",
+    "telefone": "(11) 91234-5678",
+    "endereco": "Rua das Flores, 120 - Centro",
+    "email": "ana.souza@exemplo.com",
+    "data_cadastro": "2026-12-06T23:56:43.012Z"
+  }
+},
+{
+  "model": "clientes.cliente",
+  "pk": 2,
+  "fields": {
+    "nome": "Bruno Lima",
+    "telefone": "(11) 92345-6789",
+    "endereco": "Av. Brasil, 450 - Jardim América",
+    "email": "bruno.lima@exemplo.com",
+    "data_cadastro": "2026-12-06T23:56:43.012Z"
+  }
+},
+{
+  "model": "clientes.cliente",
+  "pk": 3,
+  "fields": {
+    "nome": "Carla Mendes",
+    "telefone": "(11) 93456-7890",
+    "endereco": "Rua Sete de Setembro, 33 - Vila Nova",
+    "email": "carla.mendes@exemplo.com",
+    "data_cadastro": "2026-12-06T23:56:43.012Z"
+  }
+},
+{
+  "model": "clientes.cliente",
+  "pk": 4,
+  "fields": {
+    "nome": "Diego Rocha",
+    "telefone": "(11) 94567-8901",
+    "endereco": "Rua XV de Novembro, 78 - Centro",
+    "email": "diego.rocha@exemplo.com",
+    "data_cadastro": "2026-12-06T23:56:43.012Z"
+  }
+},
+{
+  "model": "pedidos.pedido",
+  "pk": 1,
+  "fields": {
+    "cliente": 1,
+    "data_hora": "2026-12-06T23:56:43.013Z",
+    "status": "entregue",
+    "forma_pagamento": "pix",
+    "tipo": "delivery",
+    "observacao": "Sem cebolinha"
+  }
+},
+{
+  "model": "pedidos.pedido",
+  "pk": 2,
+  "fields": {
+    "cliente": 2,
+    "data_hora": "2026-12-06T23:56:43.013Z",
+    "status": "em_preparo",
+    "forma_pagamento": "cartao",
+    "tipo": "retirada",
+    "observacao": ""
+  }
+},
+{
+  "model": "pedidos.pedido",
+  "pk": 3,
+  "fields": {
+    "cliente": 3,
+    "data_hora": "2026-12-06T23:56:43.014Z",
+    "status": "recebido",
+    "forma_pagamento": "dinheiro",
+    "tipo": "delivery",
+    "observacao": "Troco para R$ 100"
+  }
+},
+{
+  "model": "pedidos.pedido",
+  "pk": 4,
+  "fields": {
+    "cliente": 1,
+    "data_hora": "2026-12-06T23:56:43.014Z",
+    "status": "saiu_entrega",
+    "forma_pagamento": "pix",
+    "tipo": "delivery",
+    "observacao": ""
+  }
+},
+{
+  "model": "pedidos.pedido",
+  "pk": 5,
+  "fields": {
+    "cliente": 4,
+    "data_hora": "2026-12-06T23:56:43.015Z",
+    "status": "cancelado",
+    "forma_pagamento": "cartao",
+    "tipo": "retirada",
+    "observacao": "Cliente desistiu"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 1,
+  "fields": {
+    "pedido": 1,
+    "produto": 1,
+    "quantidade": 2,
+    "preco_unitario": "28.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 2,
+  "fields": {
+    "pedido": 1,
+    "produto": 9,
+    "quantidade": 1,
+    "preco_unitario": "27.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 3,
+  "fields": {
+    "pedido": 2,
+    "produto": 5,
+    "quantidade": 2,
+    "preco_unitario": "32.00"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 4,
+  "fields": {
+    "pedido": 2,
+    "produto": 7,
+    "quantidade": 1,
+    "preco_unitario": "34.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 5,
+  "fields": {
+    "pedido": 3,
+    "produto": 4,
+    "quantidade": 1,
+    "preco_unitario": "14.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 6,
+  "fields": {
+    "pedido": 3,
+    "produto": 2,
+    "quantidade": 1,
+    "preco_unitario": "24.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 7,
+  "fields": {
+    "pedido": 4,
+    "produto": 8,
+    "quantidade": 1,
+    "preco_unitario": "39.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 8,
+  "fields": {
+    "pedido": 4,
+    "produto": 9,
+    "quantidade": 2,
+    "preco_unitario": "27.90"
+  }
+},
+{
+  "model": "pedidos.itempedido",
+  "pk": 9,
+  "fields": {
+    "pedido": 5,
+    "produto": 3,
+    "quantidade": 1,
+    "preco_unitario": "19.90"
+  }
+}
+]
