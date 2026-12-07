@@ -1,37 +1,43 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>{{ produto.nome }}</h2>
-{% if produto.foto %}
-  <img src="{{ produto.foto.url }}" alt="Imagem ilustrativa de {{ produto.nome }}" class="img-fluid rounded mb-2" style="max-width: 480px;">
-  <small class="text-muted d-block mb-3">Imagem ilustrativa</small>
-{% endif %}
-<p>{{ produto.descricao }}</p>
-<dl class="row">
-  <dt class="col-sm-3">Categoria</dt>
-  <dd class="col-sm-9"><a href="{% url 'cardapio:categoria_detail' produto.categoria.pk %}">{{ produto.categoria.nome }}</a></dd>
-  <dt class="col-sm-3">Preço</dt>
-  <dd class="col-sm-9">{{ produto.preco }}</dd>
-  <dt class="col-sm-3">Quantidade de peças</dt>
-  <dd class="col-sm-9">{{ produto.quantidade_pecas }}</dd>
-  <dt class="col-sm-3">Disponibilidade</dt>
-  <dd class="col-sm-9">{% if produto.disponivel %}Disponível{% else %}Indisponível{% endif %}</dd>
-  <dt class="col-sm-3">Ingredientes</dt>
-  <dd class="col-sm-9">
-    {% for ingrediente in produto.ingredientes.all %}
-      {{ ingrediente }}{% if not forloop.last %}, {% endif %}
-    {% empty %}
-      Nenhum ingrediente associado.
-    {% endfor %}
-  </dd>
-</dl>
-<div class="d-flex gap-2">
-  <a class="btn btn-outline-secondary" href="{% url 'cardapio:produto_index' %}">Voltar</a>
-  {% if perms.cardapio.change_produto %}
-    <a class="btn btn-primary" href="{% url 'cardapio:produto_edit' produto.pk %}">Editar</a>
-  {% endif %}
-  {% if perms.cardapio.delete_produto %}
-    <a class="btn btn-danger" href="{% url 'cardapio:produto_delete' produto.pk %}">Excluir</a>
-  {% endif %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <h2>{{ produto.nome }}</h2>
+    {% if produto.foto %}
+      <img src="{{ produto.foto.url }}" alt="Imagem ilustrativa de {{ produto.nome }}" class="img-fluid rounded mb-2">
+      <small class="text-muted d-block mb-3">Imagem ilustrativa</small>
+    {% endif %}
+    <p>{{ produto.descricao }}</p>
+    <dl class="row">
+      <dt class="col-sm-4">Categoria</dt>
+      <dd class="col-sm-8"><a href="{% url 'cardapio:categoria_detail' produto.categoria.pk %}">{{ produto.categoria.nome }}</a></dd>
+      <dt class="col-sm-4">Preço</dt>
+      <dd class="col-sm-8">{{ produto.preco }}</dd>
+      <dt class="col-sm-4">Quantidade de peças</dt>
+      <dd class="col-sm-8">{{ produto.quantidade_pecas }}</dd>
+      <dt class="col-sm-4">Disponibilidade</dt>
+      <dd class="col-sm-8">{% if produto.disponivel %}Disponível{% else %}Indisponível{% endif %}</dd>
+      <dt class="col-sm-4">Ingredientes</dt>
+      <dd class="col-sm-8">
+        {% for ingrediente in produto.ingredientes.all %}
+          {{ ingrediente }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+          Nenhum ingrediente associado.
+        {% endfor %}
+      </dd>
+    </dl>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{% url 'cardapio:produto_index' %}">Voltar</a>
+      {% if perms.cardapio.change_produto %}
+        <a class="btn btn-primary" href="{% url 'cardapio:produto_edit' produto.pk %}">Editar</a>
+      {% endif %}
+      {% if perms.cardapio.delete_produto %}
+        <a class="btn btn-danger" href="{% url 'cardapio:produto_delete' produto.pk %}">Excluir</a>
+      {% endif %}
+    </div>
+
+  </div>
 </div>
 {% endblock %}
