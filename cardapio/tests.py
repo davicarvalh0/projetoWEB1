@@ -61,3 +61,6 @@ class ProdutoFotoUploadTests(TestCase):
             reverse("cardapio:produto_detail", kwargs={"pk": produto.pk})
         )
         self.assertContains(detail_response, produto.foto.url)
+
+        list_response = self.client.get(reverse("cardapio:produto_index"))
+        self.assertContains(list_response, produto.foto.url)

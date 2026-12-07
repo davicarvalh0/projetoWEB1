@@ -317,6 +317,7 @@
   "pk": 1,
   "fields": {
     "nome": "Uramaki Salmão",
+    "foto": "produtos/uramaki-salmao.jpg",
     "descricao": "Salmão, cream cheese e cebolinha, com gergelim por fora.",
     "preco": "28.90",
     "quantidade_pecas": 8,
@@ -337,6 +338,7 @@
   "pk": 2,
   "fields": {
     "nome": "Uramaki Kani",
+    "foto": "produtos/uramaki-kani.jpg",
     "descricao": "Kani, pepino e cream cheese.",
     "preco": "24.90",
     "quantidade_pecas": 8,
@@ -356,6 +358,7 @@
   "pk": 3,
   "fields": {
     "nome": "Hossomaki Salmão",
+    "foto": "produtos/hosomaki-salmao.jpg",
     "descricao": "Salmão envolto em arroz e alga.",
     "preco": "19.90",
     "quantidade_pecas": 8,
@@ -373,6 +376,7 @@
   "pk": 4,
   "fields": {
     "nome": "Hossomaki Pepino",
+    "foto": "produtos/hosomaki-pepino.jpg",
     "descricao": "Opção vegetariana com pepino.",
     "preco": "14.90",
     "quantidade_pecas": 8,
@@ -390,6 +394,7 @@
   "pk": 5,
   "fields": {
     "nome": "Temaki Salmão",
+    "foto": "produtos/temaki-salmao.jpg",
     "descricao": "Cone de alga com salmão, arroz e cebolinha.",
     "preco": "32.00",
     "quantidade_pecas": 1,
@@ -408,6 +413,7 @@
   "pk": 6,
   "fields": {
     "nome": "Temaki Manga",
+    "foto": "produtos/temaki-manga.jpg",
     "descricao": "Cone de alga com manga e cream cheese.",
     "preco": "26.00",
     "quantidade_pecas": 1,
@@ -426,6 +432,7 @@
   "pk": 7,
   "fields": {
     "nome": "Sashimi Salmão",
+    "foto": "produtos/sashimi-salmao.jpg",
     "descricao": "Fatias de salmão fresco.",
     "preco": "34.90",
     "quantidade_pecas": 10,
@@ -441,6 +448,7 @@
   "pk": 8,
   "fields": {
     "nome": "Sashimi Atum",
+    "foto": "produtos/sashimi-atum.jpg",
     "descricao": "Fatias de atum fresco.",
     "preco": "39.90",
     "quantidade_pecas": 10,
@@ -456,6 +464,7 @@
   "pk": 9,
   "fields": {
     "nome": "Hot Roll",
+    "foto": "produtos/hot-roll.jpg",
     "descricao": "Salmão e cream cheese empanados.",
     "preco": "27.90",
     "quantidade_pecas": 10,

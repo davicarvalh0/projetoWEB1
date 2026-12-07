@@ -11,8 +11,15 @@
   <div class="list-group">
     {% for produto in produtos %}
       <a class="list-group-item list-group-item-action" href="{% url 'cardapio:produto_detail' produto.pk %}">
-        <strong>{{ produto.nome }}</strong> - {{ produto.preco }} ({{ produto.categoria.nome }})
-        <span class="d-block">{{ produto.descricao|truncatewords:20 }}</span>
+        <div class="d-flex align-items-center gap-3">
+          {% if produto.foto %}
+            <img src="{{ produto.foto.url }}" alt="Imagem ilustrativa de {{ produto.nome }}" class="rounded" style="width: 96px; height: 80px; object-fit: cover;">
+          {% endif %}
+          <div>
+            <strong>{{ produto.nome }}</strong> - {{ produto.preco }} ({{ produto.categoria.nome }})
+            <span class="d-block">{{ produto.descricao|truncatewords:20 }}</span>
+          </div>
+        </div>
       </a>
     {% endfor %}
   </div>
