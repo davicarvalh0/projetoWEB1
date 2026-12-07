@@ -14,6 +14,11 @@ class Produto(models.Model):
     descricao = models.TextField()
     preco = models.DecimalField(max_digits=8, decimal_places=2)
     quantidade_pecas = models.PositiveIntegerField(default=1)
+    foto = models.ImageField(
+        upload_to="produtos/",
+        blank=True,
+        default="",
+    )
     disponivel = models.BooleanField(default=True)
     categoria = models.ForeignKey(
         Categoria,

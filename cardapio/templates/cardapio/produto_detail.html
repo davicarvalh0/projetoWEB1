@@ -2,6 +2,9 @@
 
 {% block content %}
 <h2>{{ produto.nome }}</h2>
+{% if produto.foto %}
+  <img src="{{ produto.foto.url }}" alt="Foto de {{ produto.nome }}" class="img-fluid rounded mb-3" style="max-width: 480px;">
+{% endif %}
 <p>{{ produto.descricao }}</p>
 <dl class="row">
   <dt class="col-sm-3">Categoria</dt>
