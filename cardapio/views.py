@@ -100,7 +100,7 @@ def produto_detail(request, pk):
 @login_required
 @permission_required("cardapio.add_produto", raise_exception=True)
 def produto_add(request):
-    form = ProdutoForm(request.POST or None)
+    form = ProdutoForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         produto = form.save()
         messages.success(request, "Produto criado com sucesso.")
@@ -116,7 +116,11 @@ def produto_add(request):
 @permission_required("cardapio.change_produto", raise_exception=True)
 def produto_edit(request, pk):
     produto = get_object_or_404(Produto, pk=pk)
-    form = ProdutoForm(request.POST or None, instance=produto)
+    form = ProdutoForm(
+        request.POST or None,
+        request.FILES or None,
+        instance=produto,
+    )
     if request.method == "POST" and form.is_valid():
         produto = form.save()
         messages.success(request, "Produto atualizado com sucesso.")

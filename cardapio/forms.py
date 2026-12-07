@@ -28,6 +28,7 @@ class ProdutoForm(forms.ModelForm):
             "descricao",
             "preco",
             "quantidade_pecas",
+            "foto",
             "disponivel",
             "categoria",
         ]
@@ -36,6 +37,7 @@ class ProdutoForm(forms.ModelForm):
             "descricao": "Descrição",
             "preco": "Preço",
             "quantidade_pecas": "Quantidade de peças",
+            "foto": "Foto",
             "disponivel": "Disponível",
             "categoria": "Categoria",
         }
@@ -49,6 +51,9 @@ class ProdutoForm(forms.ModelForm):
             ),
             "quantidade_pecas": forms.NumberInput(
                 attrs={"class": "form-control", "min": "0"}
+            ),
+            "foto": forms.ClearableFileInput(
+                attrs={"class": "form-control", "accept": "image/*"}
             ),
             "disponivel": forms.CheckboxInput(
                 attrs={"class": "form-check-input"}
