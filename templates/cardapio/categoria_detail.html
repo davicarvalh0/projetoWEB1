@@ -5,8 +5,12 @@
 <p>{{ categoria.descricao }}</p>
 <div class="d-flex gap-2">
   <a class="btn btn-outline-secondary" href="{% url 'cardapio:categoria_index' %}">Voltar</a>
-  <a class="btn btn-primary" href="{% url 'cardapio:categoria_edit' categoria.pk %}">Editar</a>
-  <a class="btn btn-danger" href="{% url 'cardapio:categoria_delete' categoria.pk %}">Excluir</a>
+  {% if perms.cardapio.change_categoria %}
+    <a class="btn btn-primary" href="{% url 'cardapio:categoria_edit' categoria.pk %}">Editar</a>
+  {% endif %}
+  {% if perms.cardapio.delete_categoria %}
+    <a class="btn btn-danger" href="{% url 'cardapio:categoria_delete' categoria.pk %}">Excluir</a>
+  {% endif %}
 </div>
 <h3 class="mt-4">Produtos nesta categoria</h3>
 <ul>

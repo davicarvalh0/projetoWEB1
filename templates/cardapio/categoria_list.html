@@ -3,7 +3,9 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h2>Categorias</h2>
-  <a class="btn btn-danger" href="{% url 'cardapio:categoria_add' %}">Adicionar categoria</a>
+  {% if perms.cardapio.add_categoria %}
+    <a class="btn btn-danger" href="{% url 'cardapio:categoria_add' %}">Adicionar categoria</a>
+  {% endif %}
 </div>
 {% if categorias %}
   <div class="list-group">

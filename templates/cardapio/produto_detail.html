@@ -26,7 +26,11 @@
 </dl>
 <div class="d-flex gap-2">
   <a class="btn btn-outline-secondary" href="{% url 'cardapio:produto_index' %}">Voltar</a>
-  <a class="btn btn-primary" href="{% url 'cardapio:produto_edit' produto.pk %}">Editar</a>
-  <a class="btn btn-danger" href="{% url 'cardapio:produto_delete' produto.pk %}">Excluir</a>
+  {% if perms.cardapio.change_produto %}
+    <a class="btn btn-primary" href="{% url 'cardapio:produto_edit' produto.pk %}">Editar</a>
+  {% endif %}
+  {% if perms.cardapio.delete_produto %}
+    <a class="btn btn-danger" href="{% url 'cardapio:produto_delete' produto.pk %}">Excluir</a>
+  {% endif %}
 </div>
 {% endblock %}
