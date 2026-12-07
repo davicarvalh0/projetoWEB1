@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+
+    <h2 class="mb-4">Pedido {{ pedido.pk }}</h2>
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <p class="mb-2"><strong>Cliente:</strong> {{ pedido.cliente.nome }}</p>
+        <p class="mb-2"><strong>Data e hora:</strong> {{ pedido.data_hora|date:'d/m/Y H:i' }}</p>
+        <p class="mb-2"><strong>Status:</strong> {{ pedido.get_status_display }}</p>
+        <p class="mb-2"><strong>Forma de pagamento:</strong> {{ pedido.get_forma_pagamento_display }}</p>
+        <p class="mb-2"><strong>Tipo:</strong> {{ pedido.get_tipo_display }}</p>
+        <p class="mb-0"><strong>Observação:</strong> {{ pedido.observacao|default:'-' }}</p>
+      </div>
+    </div>
+
+    <h4 class="mb-3">Itens</h4>
+    <div class="table-responsive mb-4">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Preço unitário</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in itens %}
+            <tr>
+              <td>{{ item.produto.nome }}</td>
+              <td>{{ item.quantidade }}</td>
+              <td>R$ {{ item.preco_unitario }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="text-end fs-5"><strong>Total:</strong> R$ {{ total }}</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a href="{% url 'pedidos:index' %}" class="btn btn-outline-secondary">Voltar</a>
+      {% if perms.pedidos.change_pedido %}
+        <a href="{% url 'pedidos:edit' pedido.pk %}" class="btn btn-outline-primary">Editar</a>
+      {% endif %}
+      {% if perms.pedidos.delete_pedido %}
+        <a href="{% url 'pedidos:delete' pedido.pk %}" class="btn btn-outline-danger">Excluir</a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
