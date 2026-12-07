@@ -1654,3 +1654,372 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+/*--------------------------------------------------------------
+# Página inicial
+--------------------------------------------------------------*/
+html,
+body {
+  min-height: 100%;
+}
+
+body.starter-page-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f5ef;
+  font-family: "Inter", sans-serif;
+}
+
+body.starter-page-page .main {
+  flex: 1 0 auto;
+  background: #f7f5ef;
+}
+
+body.starter-page-page .main>.section {
+  padding: 44px 0;
+  background: transparent;
+}
+
+body.starter-page-page #footer {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.sushi-home {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sushi-welcome {
+  min-height: 310px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  position: relative;
+  margin-bottom: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(55, 55, 63, 0.06);
+  border-radius: 22px;
+  background: #eeeae0;
+  box-shadow: 0 18px 48px rgba(55, 55, 63, 0.08);
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 3;
+  padding: 42px 48px;
+}
+
+.welcome-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: var(--accent-color);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.welcome-label i {
+  width: 24px;
+  height: 1px;
+  background: var(--accent-color);
+}
+
+.sushi-welcome h2 {
+  margin: 0;
+  color: #37373f;
+  font-family: "Amatic SC", sans-serif;
+  font-size: clamp(52px, 6vw, 72px);
+  line-height: 0.88;
+  letter-spacing: 1px;
+}
+
+.sushi-welcome h2 strong {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.sushi-welcome p {
+  max-width: 490px;
+  margin: 18px 0 22px;
+  color: #6d6d66;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.btn-sushi {
+  border: 0;
+  border-radius: 50px;
+  background: var(--accent-color);
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(206, 18, 18, 0.16);
+}
+
+.btn-sushi:hover,
+.btn-sushi:focus {
+  background: #a90f0f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.welcome-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(55, 55, 63, 0.08);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #686962;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.welcome-status>span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7d916d;
+  box-shadow: 0 0 0 4px rgba(125, 145, 109, 0.12);
+}
+
+.welcome-visual {
+  position: relative;
+  height: 310px;
+  align-self: stretch;
+}
+
+.welcome-visual img {
+  position: absolute;
+  z-index: 2;
+  width: 330px;
+  right: 18px;
+  bottom: -18px;
+  filter: drop-shadow(0 22px 24px rgba(55, 55, 63, 0.14));
+}
+
+.visual-circle {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  right: 58px;
+  top: 30px;
+  border: 1px solid rgba(206, 18, 18, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(206, 18, 18, 0.025),
+    0 0 0 50px rgba(206, 18, 18, 0.018);
+}
+
+.visual-seal {
+  position: absolute;
+  z-index: 4;
+  width: 68px;
+  height: 68px;
+  right: 18px;
+  top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(206, 18, 18, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--accent-color);
+  box-shadow: 0 12px 28px rgba(55, 55, 63, 0.08);
+}
+
+.visual-seal span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.visual-seal small {
+  margin-top: 5px;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.visual-detail {
+  position: absolute;
+  z-index: 1;
+  width: 180px;
+  height: 1px;
+  background: rgba(206, 18, 18, 0.18);
+  transform: rotate(-38deg);
+}
+
+.detail-left {
+  right: 260px;
+  bottom: 55px;
+}
+
+.detail-right {
+  right: -20px;
+  bottom: 92px;
+}
+
+.sushi-module-card {
+  min-height: 210px;
+  border: 1px solid rgba(55, 55, 63, 0.07);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(55, 55, 63, 0.045);
+  transition: 0.25s ease;
+}
+
+.sushi-module-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(206, 18, 18, 0.16);
+  box-shadow: 0 14px 32px rgba(55, 55, 63, 0.09);
+}
+
+.sushi-module-card .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+}
+
+.module-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #f8eded;
+  color: var(--accent-color);
+  font-size: 23px;
+}
+
+.sushi-module-card .card-title {
+  margin: 0 0 7px;
+  color: #37373f;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sushi-module-card .card-text {
+  min-height: 42px;
+  margin: 0 0 12px;
+  color: #77776f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.btn-sushi-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  border: 1px solid rgba(206, 18, 18, 0.35);
+  border-radius: 50px;
+  color: var(--accent-color);
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.btn-sushi-outline:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.sushi-module-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.sushi-module-grid>.col-md-4,
+.sushi-module-grid>.col-md-6 {
+  grid-column: span 2;
+  width: auto;
+  max-width: none;
+}
+
+.sushi-module-grid>.col-md-6 {
+  grid-column: span 3;
+}
+
+@media (max-width: 767px) {
+  body.starter-page-page .main>.section {
+    padding: 24px 12px;
+  }
+
+  .sushi-welcome {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-copy {
+    padding: 34px 24px 10px;
+  }
+
+  .sushi-welcome h2 {
+    font-size: 43px;
+  }
+
+  .welcome-visual {
+    height: 220px;
+  }
+
+  .welcome-visual img {
+    width: 260px;
+    right: 50%;
+    bottom: -12px;
+    transform: translateX(50%);
+  }
+
+  .visual-circle {
+    width: 210px;
+    height: 210px;
+    right: 50%;
+    top: 8px;
+    transform: translateX(50%);
+  }
+
+  .visual-seal {
+    right: 14px;
+    top: 14px;
+  }
+
+  .detail-left,
+  .detail-right {
+    display: none;
+  }
+
+  .sushi-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sushi-module-grid>.col-md-4,
+  .sushi-module-grid>.col-md-6 {
+    grid-column: auto;
+  }
+
+  .sushi-module-card {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sushi-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sushi-module-card {
+    min-height: 180px;
+  }
+}

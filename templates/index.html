@@ -1,6 +1,91 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-<h2>Bem-vindo à Sushi.py</h2>
-<p>Sistema de gerenciamento da loja.</p>
+<div class="sushi-home">
+  <section class="sushi-welcome">
+    <div class="welcome-copy">
+      <span class="welcome-label"><i></i> Gestão japonesa contemporânea</span>
+      <h2>Bem-vindo à<br><strong>Sushi.py</strong></h2>
+      <p>Uma experiência completa para administrar seu cardápio, clientes, ingredientes e pedidos com precisão.</p>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'contas:login' %}" class="btn btn-sushi">
+          Entrar no sistema <i class="bi bi-arrow-right"></i>
+        </a>
+      {% else %}
+        <span class="welcome-status"><span></span> Sistema operacional</span>
+      {% endif %}
+    </div>
+
+    <div class="welcome-visual" aria-hidden="true">
+      <div class="visual-seal">
+        <span>寿司</span>
+        <small>SUSHI</small>
+      </div>
+      <div class="visual-circle"></div>
+      <img src="{% static 'img/hero-img.png' %}" alt="">
+      <div class="visual-detail detail-left"></div>
+      <div class="visual-detail detail-right"></div>
+    </div>
+  </section>
+
+  {% if user.is_authenticated %}
+  <div class="row g-4 sushi-module-grid">
+    <div class="col-md-4">
+      <article class="card sushi-module-card h-100 text-center">
+        <div class="card-body">
+          <div class="module-icon"><i class="bi bi-receipt"></i></div>
+          <h5 class="card-title">Pedidos</h5>
+          <p class="card-text">Pedidos dos clientes e seus itens.</p>
+          <a href="{% url 'pedidos:index' %}" class="btn btn-sushi-outline">Acessar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-4">
+      <article class="card sushi-module-card h-100 text-center">
+        <div class="card-body">
+          <div class="module-icon"><i class="bi bi-people"></i></div>
+          <h5 class="card-title">Clientes</h5>
+          <p class="card-text">Cadastro dos clientes da loja.</p>
+          <a href="{% url 'clientes:index' %}" class="btn btn-sushi-outline">Acessar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-4">
+      <article class="card sushi-module-card h-100 text-center">
+        <div class="card-body">
+          <div class="module-icon"><i class="bi bi-basket"></i></div>
+          <h5 class="card-title">Produtos</h5>
+          <p class="card-text">Itens do cardápio, com preço e ingredientes.</p>
+          <a href="{% url 'cardapio:produto_index' %}" class="btn btn-sushi-outline">Acessar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-6">
+      <article class="card sushi-module-card h-100 text-center">
+        <div class="card-body">
+          <div class="module-icon"><i class="bi bi-tags"></i></div>
+          <h5 class="card-title">Categorias</h5>
+          <p class="card-text">Grupos do cardápio, como uramakis e temakis.</p>
+          <a href="{% url 'cardapio:categoria_index' %}" class="btn btn-sushi-outline">Acessar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-6">
+      <article class="card sushi-module-card h-100 text-center">
+        <div class="card-body">
+          <div class="module-icon"><i class="bi bi-egg-fried"></i></div>
+          <h5 class="card-title">Ingredientes</h5>
+          <p class="card-text">Ingredientes usados nos produtos e alérgenos.</p>
+          <a href="{% url 'ingredientes:index' %}" class="btn btn-sushi-outline">Acessar <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  {% endif %}
+</div>
 {% endblock %}
