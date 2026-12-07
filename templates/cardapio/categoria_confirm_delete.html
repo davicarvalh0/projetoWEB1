@@ -1,12 +1,18 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Excluir categoria</h2>
-<p>Confirma a exclusão da categoria <strong>{{ categoria.nome }}</strong>?</p>
-<p>A exclusão de uma categoria também exclui os produtos associados.</p>
-<form method="post">
-  {% csrf_token %}
-  <button class="btn btn-danger" type="submit">Confirmar exclusão</button>
-  <a class="btn btn-outline-secondary" href="{% url 'cardapio:categoria_detail' categoria.pk %}">Cancelar</a>
-</form>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <h2>Excluir categoria</h2>
+    <p>Confirma a exclusão da categoria <strong>{{ categoria.nome }}</strong>?</p>
+    <p>A exclusão de uma categoria também exclui os produtos associados.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Confirmar exclusão</button>
+      <a class="btn btn-outline-secondary" href="{% url 'cardapio:categoria_detail' categoria.pk %}">Cancelar</a>
+    </form>
+
+  </div>
+</div>
 {% endblock %}
