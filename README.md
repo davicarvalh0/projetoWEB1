@@ -2,7 +2,7 @@
 
 Sistema web para gerenciar uma loja de sushi, feito em Django como trabalho final da disciplina de Linguagem de Programação para Web I (ADS).
 
-O sistema permite cadastrar categorias, produtos, ingredientes, clientes e pedidos. Só usuários logados acessam as páginas, e só quem está no grupo **Funcionários** pode cadastrar, editar e excluir.
+O sistema permite cadastrar categorias, produtos, ingredientes, clientes e pedidos. Só usuários logados acessam os cadastros, e só quem está no grupo **Funcionários** pode cadastrar, editar e excluir.
 
 ## Integrantes
 
@@ -45,7 +45,7 @@ Relacionamentos:
 1. Clone o repositório e entre na pasta:
 
    ```bash
-   git clone git@github.com:davicarvalh0/projetoWEB1.git
+   git clone https://github.com/davicarvalh0/projetoWEB1.git
    cd projetoWEB1
    ```
 
@@ -113,9 +113,12 @@ clientes/            Cliente
 pedidos/             Pedido e ItemPedido
 templates/           base.html e templates das páginas
 static/              CSS, JS, imagens e bibliotecas do template
+media/               fotos dos produtos
 dados_iniciais.json  dados de teste (grupo, usuários e cadastros)
 ```
 
 ## Créditos
 
 Layout baseado no template [Yummy](https://bootstrapmade.com/yummy-bootstrap-restaurant-website-template/), da [BootstrapMade](https://bootstrapmade.com/), usado conforme a [licença](https://bootstrapmade.com/license/) do autor.
+
+Fotos dos produtos do [Wikimedia Commons](https://commons.wikimedia.org/). Autores e licenças estão em `media/produtos/CREDITS.txt`.
